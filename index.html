@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bath Bomb สารแทนนิน – สรุปโครงงาน</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: linear-gradient(135deg, #e8f5e9 0%, #e3f2fd 100%);
+    min-height: 100vh;
+    color: #2d3748;
+  }
+
+  header {
+    background: linear-gradient(135deg, #2e7d32, #1565c0);
+    color: white;
+    text-align: center;
+    padding: 36px 20px 28px;
+  }
+  header h1 { font-size: 2rem; font-weight: 700; letter-spacing: 0.5px; }
+  header p { font-size: 1rem; opacity: 0.85; margin-top: 8px; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 0.85rem;
+    margin-top: 12px;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px;
+    flex-wrap: wrap;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav button {
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    background: #f0f4f8;
+    color: #4a5568;
+  }
+  nav button.active, nav button:hover {
+    background: linear-gradient(135deg, #2e7d32, #1565c0);
+    color: white;
+    box-shadow: 0 3px 10px rgba(46,125,50,0.3);
+  }
+
+  .section { display: none; padding: 30px 20px; max-width: 960px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    border-left: 5px solid #2e7d32;
+    transition: transform 0.2s;
+  }
+  .card:hover { transform: translateY(-3px); }
+  .card h3 { font-size: 1.1rem; font-weight: 700; color: #2e7d32; margin-bottom: 10px; }
+  .card p, .card li { font-size: 0.97rem; line-height: 1.7; color: #4a5568; }
+  .card ul { padding-left: 18px; }
+
+  /* Pattern grid */
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  .pattern-card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .pattern-card:hover { transform: translateY(-4px); }
+  .pattern-card .icon { font-size: 2.4rem; margin-bottom: 10px; }
+  .pattern-card h4 { font-size: 1rem; font-weight: 700; color: #1565c0; margin-bottom: 8px; }
+  .pattern-card p { font-size: 0.9rem; color: #4a5568; line-height: 1.6; }
+
+  /* pH Visual */
+  .ph-bar-wrap { background: white; border-radius: 16px; padding: 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.07); margin-bottom: 20px; }
+  .ph-bar-wrap h3 { font-size: 1.1rem; font-weight: 700; color: #1565c0; margin-bottom: 20px; text-align: center; }
+  .ph-compare { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; }
+  .ph-item { text-align: center; }
+  .ph-item label { display: block; font-size: 0.9rem; font-weight: 600; color: #718096; margin-bottom: 8px; }
+  .ph-circle {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; font-weight: 700; color: white;
+    margin: 0 auto 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .ph-before { background: linear-gradient(135deg, #42a5f5, #1565c0); }
+  .ph-after  { background: linear-gradient(135deg, #ef9a9a, #c62828); }
+  .ph-control-before { background: linear-gradient(135deg, #66bb6a, #2e7d32); }
+  .ph-control-after  { background: linear-gradient(135deg, #81c784, #388e3c); }
+  .ph-item small { font-size: 0.82rem; color: #718096; }
+  .arrow { font-size: 2rem; color: #b0bec5; align-self: center; }
+
+  /* Ingredients */
+  .ingredient-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .ingredient {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+  .ingredient:hover { border-color: #2e7d32; transform: scale(1.04); }
+  .ingredient .emoji { font-size: 2rem; display: block; margin-bottom: 6px; }
+  .ingredient strong { font-size: 0.9rem; color: #2d3748; display: block; }
+  .ingredient span { font-size: 0.78rem; color: #718096; }
+  .ingredient-detail {
+    background: #f0fff4;
+    border: 2px solid #2e7d32;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 20px;
+    display: none;
+    animation: fadeIn 0.3s;
+  }
+  .ingredient-detail.show { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, #2e7d32, #1565c0);
+    border-radius: 3px;
+  }
+  .tl-item {
+    position: relative;
+    background: white;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    margin-left: 10px;
+  }
+  .tl-item::before {
+    content: attr(data-num);
+    position: absolute;
+    left: -30px;
+    top: 18px;
+    width: 26px; height: 26px;
+    background: #2e7d32;
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .tl-item h4 { font-size: 1rem; font-weight: 700; color: #2e7d32; margin-bottom: 6px; }
+  .tl-item p { font-size: 0.92rem; color: #4a5568; line-height: 1.6; }
+
+  /* Suggestion */
+  .sugg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .sugg-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    border-top: 4px solid #1565c0;
+  }
+  .sugg-card .num { font-size: 1.5rem; font-weight: 700; color: #1565c0; margin-bottom: 6px; }
+  .sugg-card p { font-size: 0.92rem; color: #4a5568; line-height: 1.6; }
+
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1565c0;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #e2e8f0;
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #e8f5e9, #e3f2fd);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-left: 5px solid #1565c0;
+  }
+  .highlight-box p { font-size: 0.97rem; line-height: 1.7; color: #2d3748; }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: #718096;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🛁 Bath Bomb สารแทนนิน เพื่อบำบัดน้ำเสีย</h1>
+  <p>โครงงานวิทยาศาสตร์ | วิชาเคมี 5 | ปีการศึกษา 2568</p>
+  <div class="badge">🏫 โรงเรียนกวางโจนศึกษา · ม.6/1</div>
+</header>
+
+<nav>
+  <button class="active" onclick="show('overview')">🔍 ภาพรวม</button>
+  <button onclick="show('ingredients')">🧪 ส่วนผสม</button>
+  <button onclick="show('method')">⚗️ วิธีทดลอง</button>
+  <button onclick="show('results')">📊 ผลลัพธ์</button>
+  <button onclick="show('patterns')">💡 แพทเทิร์น</button>
+  <button onclick="show('suggestions')">📝 ข้อเสนอแนะ</button>
+</nav>
+
+<!-- OVERVIEW -->
+<div id="overview" class="section active">
+  <p class="section-title">🔍 ภาพรวมโครงงาน</p>
+
+  <div class="highlight-box">
+    <p>โครงงานนี้พัฒนา <strong>Bath Bomb จากวัสดุธรรมชาติ</strong> โดยใช้<strong>สารแทนนินจากเปลือกกล้วย</strong> เป็นสารช่วยตกตะกอน เพื่อบำบัดน้ำเสียเบื้องต้นในระดับครัวเรือนและชุมชน ด้วยต้นทุนต่ำและเป็นมิตรต่อสิ่งแวดล้อม</p>
+  </div>
+
+  <div class="pattern-grid">
+    <div class="pattern-card">
+      <div class="icon">🎯</div>
+      <h4>วัตถุประสงค์</h4>
+      <p>พัฒนา Bath Bomb จากสารแทนนินเพื่อปรับ pH ลดความขุ่น และลดกลิ่นของน้ำเสียเบื้องต้น</p>
+    </div>
+    <div class="pattern-card">
+      <div class="icon">🍌</div>
+      <h4>นวัตกรรมหลัก</h4>
+      <p>นำเปลือกกล้วย ซึ่งเป็นวัสดุเหลือทิ้งทางการเกษตร มาสกัดสารแทนนินใช้ประโยชน์</p>
+    </div>
+    <div class="pattern-card">
+      <div class="icon">♻️</div>
+      <h4>ความเป็นมิตรต่อสิ่งแวดล้อม</h4>
+      <p>สารทุกชนิดในสูตรเป็นธรรมชาติ ย่อยสลายได้ทางชีวภาพ ต้นทุนต่ำ</p>
+    </div>
+    <div class="pattern-card">
+      <div class="icon">👨‍🔬</div>
+      <h4>ทีมวิจัย</h4>
+      <p>นักเรียน ม.6/1 จำนวน 5 คน ภายใต้การดูแลของคุณครูพิชชานัน นวลปักษี</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔬 สมมติฐาน 3 ข้อ</h3>
+    <ul>
+      <li>Bath Bomb ที่มีสารแทนนินสามารถปรับค่า pH ของน้ำเสียให้อยู่ในวงที่เหมาะสมได้</li>
+      <li>ค่า pH หลังใช้ Bath Bomb จะแตกต่างจากค่าก่อนการทดลองอย่างมีนัยสำคัญ</li>
+      <li>สารแทนนินในส่วนผสมช่วยลดสิ่งปนเปื้อนหรือความขุ่นของน้ำได้ เนื่องจากคุณสมบัติการจับตะกอน</li>
+    </ul>
+  </div>
+</div>
+
+<!-- INGREDIENTS -->
+<div id="ingredients" class="section">
+  <p class="section-title">🧪 ส่วนผสมและหน้าที่ของแต่ละส่วน</p>
+  <p style="color:#718096; margin-bottom:16px; font-size:0.92rem;">👆 แตะที่ส่วนผสมเพื่อดูรายละเอียด</p>
+
+  <div class="ingredient-list">
+    <div class="ingredient" onclick="showDetail('baking')">
+      <span class="emoji">🥄</span>
+      <strong>เบกกิ้งโซดา</strong>
+      <span>2 ถ้วย</span>
+    </div>
+    <div class="ingredient" onclick="showDetail('citric')">
+      <span class="emoji">🍋</span>
+      <strong>กรดซิตริก</strong>
+      <span>1 ถ้วย</span>
+    </div>
+    <div class="ingredient" onclick="showDetail('corn')">
+      <span class="emoji">🌽</span>
+      <strong>แป้งข้าวโพด</strong>
+      <span>1 ถ้วย</span>
+    </div>
+    <div class="ingredient" onclick="showDetail('salt')">
+      <span class="emoji">🧂</span>
+      <strong>เกลือทะเล</strong>
+      <span>1–1.5 ถ้วย</span>
+    </div>
+    <div class="ingredient" onclick="showDetail('tannin')">
+      <span class="emoji">🍌</span>
+      <strong>สารแทนนิน</strong>
+      <span>2–3 ช้อนโต๊ะ</span>
+    </div>
+    <div class="ingredient" onclick="showDetail('oil')">
+      <span class="emoji">🌿</span>
+      <strong>น้ำมันหอมระเหย</strong>
+      <span>5 หยด</span>
+    </div>
+    <div class="ingredient" onclick="showDetail('color')">
+      <span class="emoji">🎨</span>
+      <strong>สีผสมอาหาร</strong>
+      <span>2 ฝา</span>
+    </div>
+  </div>
+
+  <div id="detail-baking" class="ingredient-detail">
+    <strong>🥄 เบกกิ้งโซดา (โซเดียมไบคาร์บอเนต)</strong><br><br>
+    ทำหน้าที่เป็นเบสอ่อน เมื่อทำปฏิกิริยากับกรดในส่วนผสมจะเกิดฟอง CO₂ ช่วยปรับสมดุลความเป็นกรด-ด่างของน้ำ และช่วยผลัดเซลล์ผิว ใช้กันมาตั้งแต่สมัยอียิปต์โบราณ
+  </div>
+  <div id="detail-citric" class="ingredient-detail">
+    <strong>🍋 กรดซิตริก (กรดมะนาว)</strong><br><br>
+    เป็นกรดอินทรีย์ที่มีรสเปรี้ยว สูตรโมเลกุล C₆H₈O₇ เมื่อทำปฏิกิริยากับเบกกิ้งโซดาจะเกิดฟอง ทำให้ Bath Bomb ละลายและปล่อยสารต่าง ๆ ออกมาในน้ำ ช่วยปรับ pH
+  </div>
+  <div id="detail-corn" class="ingredient-detail">
+    <strong>🌽 แป้งข้าวโพด (Corn Starch)</strong><br><br>
+    ช่วยทำให้ Bath Bomb เนื้อเนียนและจับตัวเป็นก้อนได้ดี ทำหน้าที่เป็นสารยึดเกาะในส่วนผสม ไม่ส่งผลโดยตรงต่อ pH แต่ช่วยควบคุมโครงสร้างของ Bath Bomb
+  </div>
+  <div id="detail-salt" class="ingredient-detail">
+    <strong>🧂 เกลือทะเล (โซเดียมคลอไรด์)</strong><br><br>
+    อาจช่วยส่งเสริมการรวมตัวของอนุภาคแขวนลอย (coagulation–flocculation) ในระบบบำบัดน้ำ และอาจยับยั้งการเจริญของจุลินทรีย์บางกลุ่ม แต่ต้องควบคุมปริมาณไม่ให้มากเกินไป
+  </div>
+  <div id="detail-tannin" class="ingredient-detail">
+    <strong>🍌 สารแทนนิน (จากเปลือกกล้วย) — ⭐ ส่วนผสมหลักของการวิจัย</strong><br><br>
+    เป็นสารโพลีฟีนอลจากธรรมชาติ มีคุณสมบัติสำคัญในการจับอนุภาคแขวนลอย โปรตีน และไอออนของโลหะหนักในน้ำ ทำให้ตกตะกอนได้ง่ายขึ้น ลดความขุ่น และย่อยสลายได้ทางชีวภาพ
+  </div>
+  <div id="detail-oil" class="ingredient-detail">
+    <strong>🌿 น้ำมันหอมระเหย (Essential Oil)</strong><br><br>
+    ไม่ส่งผลโดยตรงต่อค่า pH แต่ช่วยปรับปรุงคุณสมบัติด้านกลิ่นของน้ำที่ผ่านการบำบัด ช่วยลดกลิ่นไม่พึงประสงค์และทำให้น้ำมีกลิ่นหอมอ่อน ๆ
+  </div>
+  <div id="detail-color" class="ingredient-detail">
+    <strong>🎨 สีผสมอาหาร</strong><br><br>
+    ใช้เพื่อความสวยงามของ Bath Bomb เท่านั้น ไม่มีผลต่อประสิทธิภาพการบำบัดน้ำ สีที่ปรากฏในตัวอย่างเป็นสีชมพู/แดง
+  </div>
+</div>
+
+<!-- METHOD -->
+<div id="method" class="section">
+  <p class="section-title">⚗️ วิธีดำเนินการ</p>
+
+  <div class="timeline">
+    <div class="tl-item" data-num="1">
+      <h4>เตรียมสารแทนนินจากเปลือกกล้วย</h4>
+      <p>นำเปลือกกล้วยมาหั่นเป็นชิ้นเล็ก → ตากแดดหรืออบจนแห้งสนิท (ป้องกันเชื้อรา) → บดให้ละเอียด → ร่อนผงให้สม่ำเสมอ → เก็บในภาชนะปิดสนิท</p>
+    </div>
+    <div class="tl-item" data-num="2">
+      <h4>ผสมส่วนผสมแห้ง</h4>
+      <p>นำเบกกิ้งโซดา 2 ถ้วย + กรดซิตริก 1 ถ้วย + แป้งข้าวโพด 1 ถ้วย + เกลือทะเล 1 ถ้วย ใส่ในชามผสมขนาดใหญ่ คนให้เข้ากัน</p>
+    </div>
+    <div class="tl-item" data-num="3">
+      <h4>เติมสารแทนนิน</h4>
+      <p>เติมผงเปลือกกล้วย (สารแทนนิน) ประมาณ 2–3 ช้อนโต๊ะ แล้วคนให้กระจายทั่วอย่างสม่ำเสมอ</p>
+    </div>
+    <div class="tl-item" data-num="4">
+      <h4>เตรียมส่วนผสมของเหลว</h4>
+      <p>ผสมน้ำสะอาด 1–2 ช้อนโต๊ะ + น้ำมันหอมระเหย 5 หยด + สีผสมอาหาร 3 ฝา แล้วค่อย ๆ เทลงในส่วนแห้ง พร้อมคนตลอดเวลา</p>
+    </div>
+    <div class="tl-item" data-num="5">
+      <h4>ขึ้นรูปและทำให้แห้ง</h4>
+      <p>อัดส่วนผสมลงในแม่พิมพ์ กดให้แน่น → ทิ้งไว้ 24 ชั่วโมง → นำออกจากแม่พิมพ์ → บรรจุและติดสติกเกอร์</p>
+    </div>
+    <div class="tl-item" data-num="6">
+      <h4>การทดลองวัดค่า pH</h4>
+      <p>วัดค่า pH ของน้ำตัวอย่าง (จากบ่อ/คลอง) ก่อนใส่ Bath Bomb → ใส่ Bath Bomb รอให้ละลาย → วัดค่า pH หลังการทดลอง → บันทึกและเปรียบเทียบ</p>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="section">
+  <p class="section-title">📊 ผลการทดลอง</p>
+
+  <div class="ph-bar-wrap">
+    <h3>การเปลี่ยนแปลงค่า pH ก่อน-หลังการทดลอง</h3>
+    <div class="ph-compare">
+      <div>
+        <p style="text-align:center; font-weight:700; margin-bottom:14px; color:#2e7d32;">🧪 ถังทดลอง (ใส่ Bath Bomb)</p>
+        <div style="display:flex; align-items:center; gap:16px; justify-content:center;">
+          <div class="ph-item">
+            <label>ก่อนทดลอง</label>
+            <div class="ph-circle ph-before">7.52</div>
+            <small>เป็นกลาง</small>
+          </div>
+          <div class="arrow">→</div>
+          <div class="ph-item">
+            <label>หลังทดลอง</label>
+            <div class="ph-circle ph-after">6.33</div>
+            <small>เป็นกรดเล็กน้อย</small>
+          </div>
+        </div>
+        <p style="text-align:center; margin-top:12px; color:#c62828; font-weight:600;">pH ลดลง 1.19 หน่วย</p>
+      </div>
+      <div>
+        <p style="text-align:center; font-weight:700; margin-bottom:14px; color:#2e7d32;">🪣 ถังควบคุม (ไม่ใส่สาร)</p>
+        <div style="display:flex; align-items:center; gap:16px; justify-content:center;">
+          <div class="ph-item">
+            <label>ก่อนทดลอง</label>
+            <div class="ph-circle ph-control-before">7.47</div>
+            <small>เป็นกลาง</small>
+          </div>
+          <div class="arrow">→</div>
+          <div class="ph-item">
+            <label>หลังทดลอง</label>
+            <div class="ph-circle ph-control-after">7.45</div>
+            <small>เป็นกลาง</small>
+          </div>
+        </div>
+        <p style="text-align:center; margin-top:12px; color:#2e7d32; font-weight:600;">pH แทบไม่เปลี่ยน (−0.02)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🔎 สิ่งที่สังเกตได้เพิ่มเติม</h3>
+    <ul>
+      <li>เมื่อใส่ Bath Bomb ลงในน้ำ เกิดการละลายและมีฟองก๊าซเล็กน้อย</li>
+      <li>พบ<strong>ตะกอนขนาดเล็ก</strong>บางส่วนในน้ำหลังการทดลอง (สารแทนนินช่วยตกตะกอน)</li>
+      <li>กลิ่นหอมอ่อน ๆ จากน้ำมันหอมระเหยในส่วนผสม</li>
+      <li>ถังควบคุม: ไม่มีการเปลี่ยนแปลง ไม่มีตะกอน ไม่มีกลิ่น</li>
+    </ul>
+  </div>
+
+  <div class="card" style="border-left-color: #f57c00;">
+    <h3>⚠️ ข้อจำกัดการทดลอง</h3>
+    <ul>
+      <li>เป็นการทดลองเบื้องต้น ยังไม่ได้ศึกษาปริมาณสารที่เหมาะสม</li>
+      <li>ไม่ได้ตรวจสอบระยะเวลาการตกตะกอน</li>
+      <li>ไม่ได้วิเคราะห์คุณภาพน้ำด้านอื่น (ความขุ่น สารเคมีตกค้าง ฯลฯ)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PATTERNS -->
+<div id="patterns" class="section">
+  <p class="section-title">💡 แพทเทิร์นที่พบในงานวิจัย</p>
+
+  <div class="pattern-grid">
+    <div class="pattern-card">
+      <div class="icon">🔬</div>
+      <h4>แพทเทิร์น 1: วัสดุเหลือทิ้ง → นวัตกรรม</h4>
+      <p>นำเปลือกกล้วยซึ่งเป็นขยะเกษตรมาเพิ่มมูลค่าเป็นสารบำบัดน้ำ — แนวคิด Upcycling ที่นำไปขยายผลได้อีก</p>
+    </div>
+    <div class="pattern-card">
+      <div class="icon">⚖️</div>
+      <h4>แพทเทิร์น 2: กรด + เบส ทำงานร่วมกัน</h4>
+      <p>กรดซิตริกและเบกกิ้งโซดาสร้างปฏิกิริยาที่ทำให้สาร "กระจาย" ลงน้ำ — เป็นกลไกหลักที่ทำให้ Bath Bomb ส่งผลต่อน้ำ</p>
+    </div>
+    <div class="pattern-card">
+      <div class="icon">🌊</div>
+      <h4>แพทเทิร์น 3: pH เปลี่ยนเฉพาะถังทดลอง</h4>
+      <p>ถังทดลอง pH ลด 1.19 หน่วย ขณะที่ถังควบคุมแทบไม่เปลี่ยน ยืนยันว่า Bath Bomb มีผลต่อน้ำจริง ไม่ใช่การเปลี่ยนแปลงตามธรรมชาติ</p>
+    </div>
+    <div class="pattern-card">
+      <div class="icon">🍃</div>
+      <h4>แพทเทิร์น 4: ธรรมชาติ 100%</h4>
+      <p>ส่วนผสมทุกชนิดย่อยสลายได้ทางชีวภาพ ไม่มีสารเคมีสังเคราะห์ — เป็นแนวทางที่ปลอดภัยสำหรับสิ่งแวดล้อม</p>
+    </div>
+    <div class="pattern-card">
+      <div class="icon">🔄</div>
+      <h4>แพทเทิร์น 5: หลายกลไกในตัวเดียว</h4>
+      <p>Bath Bomb ตัวเดียวสามารถปรับ pH + ช่วยตกตะกอน + ลดกลิ่น — มีความสามารถหลายด้านในผลิตภัณฑ์เดียว</p>
+    </div>
+    <div class="pattern-card">
+      <div class="icon">📚</div>
+      <h4>แพทเทิร์น 6: ฐานทฤษฎีแน่น</h4>
+      <p>อ้างอิงวารสาร MDPI และงานวิจัยของ ม.เกษตรศาสตร์ แสดงว่าผลการทดลองสอดคล้องกับงานวิจัยระดับนานาชาติ</p>
+    </div>
+  </div>
+</div>
+
+<!-- SUGGESTIONS -->
+<div id="suggestions" class="section">
+  <p class="section-title">📝 ข้อเสนอแนะและทิศทางต่อยอด</p>
+
+  <div class="sugg-grid">
+    <div class="sugg-card">
+      <div class="num">01</div>
+      <p>ทำการทดลองซ้ำหลายครั้งเพื่อเพิ่มความแม่นยำทางสถิติ</p>
+    </div>
+    <div class="sugg-card">
+      <div class="num">02</div>
+      <p>ศึกษาปริมาณ Bath Bomb ที่เหมาะสมต่อปริมาตรน้ำที่แตกต่างกัน</p>
+    </div>
+    <div class="sugg-card">
+      <div class="num">03</div>
+      <p>วิเคราะห์คุณภาพน้ำด้านอื่น เช่น ความขุ่น สารแขวนลอย สารเคมีตกค้าง</p>
+    </div>
+    <div class="sugg-card">
+      <div class="num">04</div>
+      <p>ทดลองกับน้ำเสียหลายประเภท เพื่อประเมินประสิทธิภาพให้ครอบคลุม</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🚀 แนวทางต่อยอดที่น่าสนใจ</h3>
+    <ul>
+      <li>เปรียบเทียบสารแทนนินจากพืชชนิดอื่น (เปลือกมะนาว, ใบชา, เปลือกโกโก้)</li>
+      <li>ทดสอบในระดับชุมชน เช่น บำบัดน้ำในบ่อปลาหรือสระน้ำ</li>
+      <li>พัฒนาเป็นผลิตภัณฑ์เชิงพาณิชย์ราคาถูกสำหรับครัวเรือน</li>
+      <li>ศึกษาผลระยะยาวต่อระบบนิเวศของแหล่งน้ำ</li>
+    </ul>
+  </div>
+
+  <div class="highlight-box">
+    <p>💬 <strong>สรุปภาพรวม:</strong> โครงงานนี้มีความน่าสนใจมาก เพราะเชื่อมโยง <strong>ปัญหาจริง (น้ำเสียในชุมชน)</strong> กับ <strong>วัสดุที่มีอยู่รอบตัว (เปลือกกล้วย)</strong> และ <strong>วิทยาศาสตร์เคมี</strong> ได้อย่างสร้างสรรค์ มีศักยภาพในการพัฒนาต่อยอดเป็นนวัตกรรมสิ่งแวดล้อมได้จริง</p>
+  </div>
+</div>
+
+<footer>
+  โครงงานวิทยาศาสตร์ | Bath Bomb สารแทนนินเพื่อบำบัดน้ำเสีย | ปีการศึกษา 2568
+</footer>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function showDetail(key) {
+  const all = document.querySelectorAll('.ingredient-detail');
+  const target = document.getElementById('detail-' + key);
+  const isVisible = target.classList.contains('show');
+  all.forEach(d => d.classList.remove('show'));
+  if (!isVisible) target.classList.add('show');
+}
+</script>
+</body>
+</html>
